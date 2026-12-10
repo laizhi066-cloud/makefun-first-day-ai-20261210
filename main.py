@@ -9,6 +9,8 @@ def main():
     line = ENTRY.strip()
     if "\n" in line or len(line) > MAX_CHARS:
         raise ValueError("entry must be one line of at most 140 chars")
+    if "  " in line:
+        raise ValueError("entry must not contain double spaces")
     out = Path("/output")
     out.mkdir(parents=True, exist_ok=True)
     (out / "entry.txt").write_text(line, encoding="utf-8")
